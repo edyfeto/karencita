@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>biografia prueba 1 w</title>
+    <!-- Google Fonts para tipografías super frescas e informales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Iconos divertidos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- RESET & VARIABLES DE COLOR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --border-color: #1e1e1e; /* Bordes oscuros tipo cómic/scrapbook */
+            --shadow-color: #1e1e1e;
+            
+            /* Paleta pastel vibrante */
+            --pastel-pink: #ffd3e8;
+            --pastel-blue: #d2e4ff;
+            --pastel-green: #d1f5d3;
+            --pastel-yellow: #ffe9a6;
+            --pastel-purple: #e3d3ff;
+            --pastel-orange: #ffd6be;
+            --text-dark: #1e1e1e;
+            --text-muted: #555555;
+        }
+
+        body {
+            /* FONDO CONFIGURADO CON IMAGEN DESDE CARPETA local (img/fondo.jpg) */
+            background-image: url('img/fondo.jpg'); 
+            background-repeat: repeat; 
+            background-size: auto; 
+            background-attachment: fixed;
+            background-color: #f9f6f0; /* Color de respaldo */
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .wrapper {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Estilo base para las tarjetas decorativas */
+        .card {
+            background: #ffffff;
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 6px 6px 0px var(--shadow-color);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px var(--shadow-color);
+        }
+
+        /* --- SECCIÓN 1: HERO (FOTO + FRASE) --- */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            align-items: center;
+            background: var(--pastel-blue);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* El marco de la imagen simula un sticker o polaroid */
+        .polaroid-frame {
+            background: white;
+            padding: 15px;
+            border: 3px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--shadow-color);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            display: block;
+        }
+
+        .phrase-container {
+            padding: 10px;
+        }
+
+        /* Estilo de la frase destacada */
+        .highlight-quote {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            line-height: 1.2;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-quote span {
+            background: var(--pastel-pink);
+            padding: 2px 8px;
+            border-radius: 8px;
+            border: 2px dashed var(--border-color);
+            display: inline-block;
+            margin-top: 5px;
+            transform: rotate(1deg);
+        }
+
+        /* --- SECCIÓN 2: PRESENTACIÓN --- */
+        .intro-section {
+            background: #ffffff;
+            position: relative;
+        }
+
+        .intro-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        /* --- SECCIÓN 3: LO QUE AMA / ODIA --- */
+        .lists-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 600px) {
+            .lists-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .list-card {
+            padding: 25px;
+        }
+
+        .list-card.love {
+            background: var(--pastel-green);
+        }
+
+        .list-card.hate {
+            background: var(--pastel-pink);
+        }
+
+        .list-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .custom-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .custom-list li {
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        /* --- SECCIÓN 4: GRID DE DATOS (Ficha de detalles con soporte simétrico) --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card.grid-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Colores aleatorios pastel para las 9 cajitas del grid */
+        .grid-item:nth-child(1) { background: var(--pastel-orange); }
+        .grid-item:nth-child(2) { background: var(--pastel-yellow); }
+        .grid-item:nth-child(3) { background: var(--pastel-purple); }
+        .grid-item:nth-child(4) { background: var(--pastel-pink); }
+        .grid-item:nth-child(5) { background: var(--pastel-green); }
+        .grid-item:nth-child(6) { background: var(--pastel-blue); }
+        .grid-item:nth-child(7) { background: var(--pastel-yellow); }
+        .grid-item:nth-child(8) { background: var(--pastel-orange); }
+        .grid-item:nth-child(9) { background: var(--pastel-purple); } /* Color asignado a la película */
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            border-bottom: 2px dashed rgba(30, 30, 30, 0.15);
+            padding-bottom: 6px;
+        }
+
+        .item-content {
+            font-size: 1.05rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        /* LINKS INTERACTIVOS (Música y Cine) */
+        .interactive-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        
+        .interactive-link:hover {
+            color: #ff3366;
+            transform: scale(1.02);
+        }
+
+        /* MINI IMÁGENES DENTRO DE LAS TARJETAS */
+        .thumb-container {
+            margin-top: 5px;
+            width: 100%;
+            height: 90px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: 2px 2px 0px var(--shadow-color);
+        }
+
+        .thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Detalle interactivo para el color favorito */
+        .color-preview-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background-color: #ff5e7e; 
+            box-shadow: 2px 2px 0px var(--shadow-color);
+        }
+
+        /* Detalle del número favorito con diseño gigante */
+        .giant-number-wrap {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .giant-number {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            color: var(--text-dark);
+            line-height: 1;
+            background: white;
+            padding: 5px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--shadow-color);
+        }
+
+        /* --- SECCIÓN 5: META EN LA VIDA --- */
+        .goal-section {
+            background: var(--pastel-green);
+            text-align: center;
+            border-style: dashed; 
+        }
+
+        .goal-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .goal-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Icono flotante decorativo */
+        .decor-icon {
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <!-- 1. HERO: FOTO + FRASE DESTACADA -->
+        <section class="card hero-section">
+            <div class="image-container">
+                <div class="polaroid-frame">
+                    <img src="img/karen.jpeg" alt="Mi foto creativa">
+                </div>
+            </div>
+            <div class="phrase-container">
+                <h1 class="highlight-quote">
+                    "Mi lema personal favorito..."<br>
+                    <span>✨ vive.siente.ama </span>
+                </h1>
+            </div>
+        </section>
+
+        <!-- 2. TEXTO DE PRESENTACIÓN -->
+        <section class="card intro-section">
+            <h2 class="intro-title">
+                <span class="decor-icon">👋</span> ¡Hola, soy Karen!
+            </h2>
+            <p class="intro-text">
+                Soy Karen Anali pero mi apodo favorito es keren o Ana Karen soy del mes de Septiembre me gusta darle significado a cada etapa y lo representó en mis tatuajes.
+            </p>
+        </section>
+
+        <!-- 3. LISTAS: COSAS QUE AMA vs COSAS QUE ODIA -->
+        <div class="lists-container">
+            <!-- Cosas que ama -->
+            <section class="card list-card love">
+                <h2 class="list-title">
+                    <i class="fa-solid fa-heart" style="color: #ff3366;"></i> Cosas que amo
+                </h2>
+                <ul class="custom-list">
+                    <li><i class="fa-solid fa-star"></i> Arquitectura.</li>
+                    <li><i class="fa-solid fa-star"></i> ejercicio.</li>
+                    <li><i class="fa-solid fa-star"></i> pintar.</li>
+                    <li><i class="fa-solid fa-star"></i> leer.</li>
+                </ul>
+            </section>
+
+            <!-- Cosas que odia -->
+            <section class="card list-card hate">
+                <h2 class="list-title">
+                    <i class="fa-solid fa-skull" style="color: #1e1e1e;"></i> Cosas que odio
+                </h2>
+                <ul class="custom-list">
+                    <li><i class="fa-solid fa-circle-xmark"></i> no.</li>
+                    <li><i class="fa-solid fa-circle-xmark"></i> tengo.</li>
+                    <li><i class="fa-solid fa-circle-xmark"></i> algo que.</li>
+                    <li><i class="fa-solid fa-circle-xmark"></i> odiar.</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- 4. GRID DE DATOS / DETALLES -->
+        <div class="info-grid">
+            
+            <!-- Comida Favorita -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-utensils"></i> Comida Favorita
+                </div>
+                <div class="item-content">
+                    Ensalada y ramen amoooo.
+                </div>
+            </div>
+
+            <!-- Color Favorito -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-palette"></i> Color Favorito
+                </div>
+                <div class="item-content color-preview-wrapper">
+                    <span>Rosa</span>
+                    <div class="color-dot"></div>
+                </div>
+            </div>
+
+            <!-- Mejores Amigos -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-user-group"></i> Mejores Amigos
+                </div>
+                <div class="item-content">
+                    Isabella, Edy, David, Fernanda.
+                </div>
+            </div>
+
+            <!-- Signo Zodiacal -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-moon"></i> Signo Zodiacal
+                </div>
+                <div class="item-content">
+                    VIRGO.
+                </div>
+            </div>
+
+            <!-- Número Favorito -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-hashtag"></i> Número Favorito
+                </div>
+                <div class="item-content giant-number-wrap">
+                    <span class="giant-number">15, 4 y 9</span>
+                </div>
+            </div>
+
+            <!-- Canción con la que se identifica -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-fingerprint"></i> Canción que me identifica
+                </div>
+                <div class="item-content">
+                    <a href="https://youtu.be/Sl6en1NPTYM" target="_blank" class="interactive-link">
+                        <i class="fa-solid fa-circle-play"></i> I Can Do It With a Broken Heart - Taylor Swift
+                    </a>
+                    <div class="thumb-container">
+                        <img src="img/ican.jpg" alt="Taylor Swift Track" class="thumb-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canción Favorita -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-music"></i> Canción Favorita
+                </div>
+                <div class="item-content">
+                    <a href="https://youtu.be/3aMLZm8ykoE" target="_blank" class="interactive-link">
+                        <i class="fa-solid fa-circle-play"></i> Fue mejor - Kali Uchis
+                    </a>
+                    <div class="thumb-container">
+                        <img src="img/fuemejor.jpg" alt="Fue Mejor Kali Uchis" class="thumb-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artista Favorito -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-microphone"></i> Artista Favorito
+                </div>
+                <div class="item-content">
+                    <p style="margin-bottom: 5px;">
+                        <a href="https://open.spotify.com/intl-es/artist/1U1el3k54VvEUzo3ybLPlM" target="_blank" class="interactive-link">
+                            <i class="fa-brands fa-spotify"></i> Kali Uchis
+                        </a>
+                    </p>
+                    <p>
+                        <a href="https://open.spotify.com/intl-es/artist/06HL4z0CvFAxyc27GXpf02" target="_blank" class="interactive-link">
+                            <i class="fa-brands fa-spotify"></i> Taylor Swift
+                        </a>
+                    </p>
+                    <div class="thumb-container">
+                        <img src="img/Taylor.jpg" alt="Mis artistas favoritos" class="thumb-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ¡NUEVA SECCIÓN DE PELÍCULA FAVORITA PARA EQUILIBRAR EL GRID! -->
+            <div class="card grid-item">
+                <div class="item-header">
+                    <i class="fa-solid fa-film"></i> Película Favorita
+                </div>
+                <div class="item-content">
+                    <!-- Cambia el texto y la URL por tu película preferida -->
+                    <a href="https://www.imdb.com/es/title/tt2322441/" target="_blank" class="interactive-link">
+                        <i class="fa-solid fa-ticket"></i>50 Sombras  de grey
+                    </a>
+                    <!-- Mini imagen de tu película favorita -->
+                    <div class="thumb-container">
+                        <img src="img/50.jpg" alt="Mi película favorita" class="thumb-img">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 5. META EN LA VIDA -->
+        <section class="card goal-section">
+            <h2 class="goal-title">
+                <span class="decor-icon">🚀</span> Mi Meta en la Vida
+            </h2>
+            <p class="goal-text">
+                Explorar, conocer y aprender de diferentes países su gastronomía, arquitectura, formas de pensar y tradiciones.
+            </p>
+        </section>
+
+    </div>
+
+</body>
+</html>
